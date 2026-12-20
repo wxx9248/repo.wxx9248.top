@@ -1,7 +1,8 @@
 # Builds and deploys the site, with the package repositories staged from the
-# latest GitHub releases. Arch-Linux-Kernel-Build and PC-Fan-Controller send a
-# repository_dispatch here when they publish a release. A failed stage or build
-# stops before the deploy job, so the previous deployment stays live.
+# latest GitHub releases. Arch-Linux-Kernel-Build, PC-Fan-Controller and
+# Shairport-Sync-Build send a repository_dispatch here when they publish a
+# release. A failed stage or build stops before the deploy job, so the previous
+# deployment stays live.
 name: Publish
 
 on:

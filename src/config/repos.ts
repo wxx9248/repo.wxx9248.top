@@ -27,11 +27,20 @@ export const repositories: readonly Repository[] = [
   }),
   new AptRepository({
     component: "main",
-    description: "apt · fan-controllerd, the PC fan controller daemon",
+    description:
+      "apt · fan-controllerd, the PC fan controller daemon; shairport-sync with AirPlay 2, and nqptp",
     folder: "debian",
-    install: ["fan-controllerd"],
+    install: ["fan-controllerd", "shairport-sync"],
     origin: label,
-    sources: [{ asset: /\.deb$/u, github: `${site.owner}/PC-Fan-Controller` }],
+    sources: [
+      { asset: /\.deb$/u, github: `${site.owner}/PC-Fan-Controller` },
+      // Its releases carry packages for every target it builds.
+      // Take this suite's, whose versions end in its codename.
+      {
+        asset: /\.trixie_[a-z0-9]+\.deb$/u,
+        github: `${site.owner}/Shairport-Sync-Build`
+      }
+    ],
     sourcesFile: `${label}.list`,
     suite: "trixie"
   })

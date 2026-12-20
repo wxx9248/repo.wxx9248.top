@@ -57,7 +57,7 @@ describe("setup snippets", () => {
       },
       {
         caption: "then",
-        code: "sudo apt update && sudo apt install fan-controllerd"
+        code: "sudo apt update && sudo apt install fan-controllerd shairport-sync"
       }
     ]);
   });
